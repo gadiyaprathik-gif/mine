@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hey Esha 💕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      max-width: 500px;
+      width: 90%;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: #ff4d6d;
+      color: white;
+      margin-top: 15px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      width: 80%;
+      margin-top: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      position: relative;
+      height: 120px;
+    }
+
+    .yes {
+      margin: 5px;
+    }
+
+    .no {
+      background: #ddd;
+      color: #333;
+      position: absolute;
+      left: 50%;
+      top: 60px;
+      transform: translateX(-50%);
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 20px;
+      animation: floatUp 2s linear forwards;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-200px); opacity: 0; }
+    }
+
+    .footer {
+      font-size: 0.8rem;
+      margin-top: 25px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PASSWORD SCREEN -->
+  <div class="card" id="lockScreen">
+    <h1>🔒 Private Website</h1>
+    <p>
+      This website is only for <b>Esha</b> 😌<br>
+      Wrong answers are disabled for your safety.
+    </p>
+
+    <input type="password" id="passwordInput" placeholder="Enter password 💕">
+    <br>
+    <button onclick="checkPassword()">Unlock 💘</button>
+
+    <p id="errorMsg" style="color:red; margin-top:10px;"></p>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="card hidden" id="mainContent">
+    <h1>Hey Esha 💖</h1>
+    <p>
+      This tiny website exists because you somehow tolerated me  
+      for <b>4 whole years</b>… impressive honestly 😌
+    </p>
+
+    <h2>A Very Serious Question</h2>
+    <p>
+      After years of bad jokes, random moods,  
+      and elite-level annoyance,<br><br>
+      I feel brave enough to ask this extremely risky question 😏
+    </p>
+
+    <h2>Will you be my Valentine? 🌹</h2>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes 🙄 (obviously)</button>
+      <button class="yes" onclick="sayYes()">YESSS 💃✨</button>
+      <button class="no" id="noBtn">Let me think…</button>
+    </div>
+
+    <div class="hidden" id="finalMsg">
+      <h2>KNEW IT 😌💗</h2>
+      <p>
+        Thanks for choosing me—again and again.<br>
+        At this point, you’re stuck with me.<br><br>
+        Happy Valentine’s Day, my favourite human 🌸
+      </p>
+    </div>
+
+    <div class="footer">
+      Built with love, sarcasm, and zero regret 💘
+    </div>
+  </div>
+
+  <script>
+    const correctPassword = "2612";
+
+    function checkPassword() {
+      const input = document.getElementById("passwordInput").value;
+      const error = document.getElementById("errorMsg");
+
+      if (input === correctPassword) {
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("mainContent").classList.remove("hidden");
+      } else {
+        error.innerText = "Nice try 😌 But no.";
+      }
+    }
+
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 300 - 150;
+      const y = Math.random() * 80;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function sayYes() {
+      document.getElementById("finalMsg").classList.remove("hidden");
+      launchHearts();
+    }
+
+    function launchHearts() {
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "0px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 2000);
+      }
+    }
+  </script>
+
+</body>
+</html>
